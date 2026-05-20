@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini for Science — Google AI</title>
+  <meta name="description" content="Powering scientific discovery with AI. Accelerate your research with AI tools and resources built to support scientific endeavors — Literature Insights, Hypothesis Generation, Computational Discovery, and specialized Gemini modes for researchers." />
+  <meta name="keywords" content="Gemini for Science, Google AI, scientific discovery, AI research tools, Literature Insights, Hypothesis Generation, Computational Discovery, Gemini Deep Research, Gemini Deep Think, Co-Scientist, Google Antigravity science, AI-powered research, multi-agent science, scholarly literature synthesis" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Gemini for Science — Google AI" />
+  <meta property="og:description" content="Accelerate your research with AI tools and resources built to support scientific endeavors. Explore experimental science tools and specialized Gemini capabilities for discovery." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geminiforscience.com" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemini for Science — Google AI" />
+  <meta name="twitter:description" content="Powering scientific discovery with AI. Literature Insights, Hypothesis Generation, Computational Discovery, and more for researchers." />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVQI12NgAAIABQABNjN9GQAAAAlwSFlzAAAWJQAAFiUBSVIk8AAAAA0lEQVQI12Ng+M8AAAIBAQDyAPvtAAAAAElFTkSuQmCC" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #050505;
+      color: #f5f5f5;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2.125rem); margin-bottom: 1rem; letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.05rem, 2.5vw, 1.25rem); margin-bottom: 0.5rem; }
+    p { margin-bottom: 1rem; color: #a0a0a0; font-size: 1.05rem; }
+    .text-accent { color: #4285f4; }
+    .text-gradient {
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    section { padding: 5rem 0; }
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #6b7280;
+      margin-bottom: 1.5rem;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand canvas { display: block; border-radius: 4px; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 0.875rem;
+      color: #888;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #f5f5f5; }
+    .nav-cta {
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: #fff !important;
+      padding: 0.5rem 1.125rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    .hero {
+      padding: 8rem 0 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      translate: -50% 0;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(66,133,244,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-logo {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-logo canvas { border-radius: 16px; }
+    .hero h1 { margin-bottom: 1rem; }
+    .hero-tagline {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #c4c4c4;
+      margin-bottom: 1.25rem;
+    }
+    .hero .subtitle {
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 580px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: rgba(66,133,244,0.1);
+      border: 1px solid rgba(66,133,244,0.25);
+      padding: 0.375rem 0.875rem;
+      border-radius: 100px;
+      font-size: 0.8125rem;
+      color: #669df6;
+      margin-bottom: 2rem;
+    }
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: #34a853;
+      border-radius: 50%;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #4285f4, #34a853);
+      color: #fff;
+      padding: 0.875rem 2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.06);
+      color: #f5f5f5;
+      padding: 0.875rem 2rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: 1rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stat-item { text-align: left; }
+    .stat-label {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 0.375rem;
+    }
+    .stat-value {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #f5f5f5;
+    }
+
+    .overview-grid,
+    .tools-grid,
+    .steps-grid,
+    .cases-grid,
+    .deeper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(66,133,244,0.35); }
+    .card .card-tag {
+      font-size: 0.6875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4285f4;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .card h3 { font-size: 1rem; }
+    .card p {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 0;
+      line-height: 1.65;
+    }
+
+    .loop-panel {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    .loop-panel .loop-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6b7280;
+      margin-bottom: 0.75rem;
+    }
+    .loop-panel p {
+      font-size: 0.9375rem;
+      margin-bottom: 0;
+    }
+
+    .step-card .step-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #4285f4;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-card .case-org {
+      font-size: 0.75rem;
+      color: #4285f4;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+
+    .faq-item {
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: none;
+      border: none;
+      color: #f5f5f5;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: rgba(255,255,255,0.02); }
+    .faq-arrow {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      transition: transform 0.3s ease;
+      color: #6b7280;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 600px;
+      padding: 0 1.5rem 1.25rem;
+    }
+    .faq-answer p {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin-bottom: 0;
+      line-height: 1.7;
+    }
+
+    .cta-section {
+      text-align: center;
+      padding: 6rem 0;
+    }
+    .cta-section p { max-width: 520px; margin: 0 auto 2rem; }
+
+    .sources-grid {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .source-link {
+      display: block;
+      background: #0d0d0d;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .source-link:hover { border-color: rgba(66,133,244,0.35); }
+    .source-link h3 { font-size: 0.9375rem; margin-bottom: 0.25rem; }
+    .source-link p { font-size: 0.8125rem; margin-bottom: 0; }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 0;
+    }
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.8125rem; color: #6b7280; transition: color 0.2s; }
+    .footer-links a:hover { color: #f5f5f5; }
+    .footer-copy { font-size: 0.75rem; color: #4b5563; }
+
+    @media (max-width: 640px) {
+      .overview-grid, .tools-grid, .steps-grid, .cases-grid, .deeper-grid, .stats-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 0 3rem; }
+      section { padding: 3rem 0; }
+      .cta-section { padding: 4rem 0; }
+      footer .container { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <div class="nav-brand">
+        <canvas id="brand-canvas" width="22" height="22" style="width:22px;height:22px;"></canvas>
+        <span>Gemini for Science</span>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#tools">Tools</a>
+        <a href="#cases">Impact</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://mirofish.my/" class="nav-cta">Explore Tools</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        AI-Powered Scientific Discovery
+      </div>
+      <div class="hero-logo">
+        <canvas id="hero-canvas" width="96" height="96" style="width:96px;height:96px;"></canvas>
+      </div>
+      <h1><span class="text-gradient">Gemini for Science</span></h1>
+      <p class="hero-tagline">Powering scientific discovery with AI</p>
+      <p class="subtitle">
+        Accelerate your research with AI tools and resources built to support scientific endeavors.
+        From literature synthesis to hypothesis generation and computational discovery, Gemini for Science
+        helps researchers tackle complex questions faster and with stronger evidence.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://mirofish.my/" class="btn-primary">
+          Explore Science Experimental Tools
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#overview" class="btn-secondary">Learn More</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-label">Focus</div>
+          <div class="stat-value">Scientific discovery</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Platform</div>
+          <div class="stat-value">Google AI &amp; Labs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label">Core stack</div>
+          <div class="stat-value">Gemini + Antigravity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="container">
+      <div class="section-label">Overview</div>
+      <h2>What makes Gemini for Science different from a general AI assistant</h2>
+      <p>
+        Gemini for Science is purpose-built for researchers who need grounded evidence, testable plans,
+        and repeatable workflows — not generic chat. The stack combines frontier models with science-specific
+        tools that map claims back to sources and score ideas against real metrics.
+      </p>
+      <div class="overview-grid">
+        <div class="card">
+          <div class="card-tag">Grounded research</div>
+          <h3>Evidence-linked outputs</h3>
+          <p>Synthesize scholarly literature and extract paper data into queryable tables mapped directly to source evidence, so every insight stays traceable.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Multi-agent reasoning</div>
+          <h3>Hypothesis-first workflows</h3>
+          <p>Simulate the scientific method with agents that identify knowledge gaps and propose testable research plans instead of open-ended speculation.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Agentic engines</div>
+          <h3>Computational discovery</h3>
+          <p>Generate and score code variations against your optimization metrics to discover models and algorithms that accelerate experimental work.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Workbench mode</div>
+          <h3>Science in Google Antigravity</h3>
+          <p>Orchestrate frontier models and unified scientific resources to condense multi-step analysis pipelines that normally take hours into minutes.</p>
+        </div>
+      </div>
+      <div class="loop-panel">
+        <div class="loop-title">Loop snapshot</div>
+        <p>
+          Literature review, gap analysis, hypothesis drafting, experiment design, and computational scoring
+          connect in one research loop — so teams spend less time stitching tools and more time validating ideas.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="container">
+      <div class="section-label">Science experimental tools</div>
+      <h2>A collection of experiments exploring the future of AI-powered scientific discovery</h2>
+      <p>
+        Science experimental tools on Google Labs explore how frontier AI can support real research workflows.
+        Each experiment targets a distinct phase of discovery — from reading the literature to proposing and testing new ideas.
+      </p>
+      <div class="tools-grid">
+        <div class="card">
+          <div class="card-tag">Literature Insights</div>
+          <h3>Synthesize scholarly literature</h3>
+          <p>Identify new research opportunities, create grounded research artifacts, and extract paper data into queryable tables mapped directly to source evidence.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Hypothesis Generation</div>
+          <h3>Generate research directions</h3>
+          <p>Use a multi-agent system that simulates the scientific method to identify knowledge gaps and propose testable research plans for breakthrough discoveries.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Computational Discovery</div>
+          <h3>Discover models and algorithms</h3>
+          <p>Leverage an agentic research engine that generates and scores code variations based on your optimization metrics to accelerate your research.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Antigravity science</div>
+          <h3>Professional scientific workbench</h3>
+          <p>Turn Google Antigravity into a workbench by orchestrating frontier models and unified scientific resources for complex multi-step analysis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="container">
+      <div class="section-label">How it works</div>
+      <h2>The loop stays focused so each improvement is easy to judge</h2>
+      <p>
+        Gemini for Science keeps the research cycle legible: one clear question, grounded sources,
+        scored hypotheses, and reproducible computational steps — so teams can compare ideas under the same constraints.
+      </p>
+      <div class="steps-grid">
+        <div class="card step-card">
+          <div class="step-number">01</div>
+          <h3>Frame the research question</h3>
+          <p>Start with a well-scoped scientific problem and define what evidence or metrics will count as progress.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">02</div>
+          <h3>Synthesize the literature</h3>
+          <p>Use Literature Insights to map prior work, surface gaps, and build queryable tables tied to primary sources.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">03</div>
+          <h3>Generate and rank hypotheses</h3>
+          <p>Run multi-agent hypothesis generation to propose testable directions and prioritize plans with the strongest support.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-number">04</div>
+          <h3>Validate computationally</h3>
+          <p>Score code and model variations against your metrics, keep winning approaches, and iterate with Antigravity orchestration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container">
+      <div class="section-label">Why it matters</div>
+      <h2>AI as a force multiplier for human ingenuity</h2>
+      <p>
+        We believe AI can empower researchers to tackle some of the world's most pressing challenges.
+        Gemini for Science turns research judgment into something repeatable — proposing ideas, grounding them in evidence,
+        and testing them under consistent constraints.
+      </p>
+      <div class="overview-grid">
+        <div class="card">
+          <h3>Grounded synthesis</h3>
+          <p>Claims stay linked to papers and datasets so teams can audit reasoning before committing lab time.</p>
+        </div>
+        <div class="card">
+          <h3>Testable hypotheses</h3>
+          <p>Multi-agent workflows favor plans you can measure, not vague suggestions that never reach experiment design.</p>
+        </div>
+        <div class="card">
+          <h3>Scored computation</h3>
+          <p>Agentic engines rank code and model candidates against your metrics so improvements are comparable run to run.</p>
+        </div>
+        <div class="card">
+          <h3>Faster pipelines</h3>
+          <p>Antigravity science skills condense hours of manual orchestration into minutes for complex analyses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <div class="section-label">Proving the potential</div>
+      <h2>Real-world discovery across multiple fields of science</h2>
+      <p>
+        These tools are already assisting in real-world discovery. From combating antimicrobial resistance to optimizing
+        fabrication methods for crystal growth, leading experts use AI to accelerate a new era of discovery.
+      </p>
+      <div class="cases-grid">
+        <div class="card case-card">
+          <div class="case-org">Co-Scientist</div>
+          <h3>Accelerating breakthrough science</h3>
+          <p>Co-Scientist helps leading experts develop new hypotheses and tackle some of the hardest problems in modern research.</p>
+        </div>
+        <div class="card case-card">
+          <div class="case-org">University of Cambridge</div>
+          <h3>Combating antimicrobial resistance</h3>
+          <p>Ben Luisi's lab uses a suite of AI tools to target two essential bacterial processes at once, creating a powerful new way to fight superbugs without triggering further resistance.</p>
+        </div>
+        <div class="card case-card">
+          <div class="case-org">Duke University — Wang Lab</div>
+          <h3>Optimizing 2D semiconductor fabrication</h3>
+          <p>Deep Think mode helped solve a complex materials challenge: optimizing fabrication methods for crystal growth in 2D semiconductors.</p>
+        </div>
+        <div class="card case-card">
+          <div class="case-org">Rutgers University</div>
+          <h3>Identifying logical errors in mathematics</h3>
+          <p>Lisa Carbone used Deep Think mode to review a specialized paper in high-energy physics and infinite-dimensional algebra.</p>
+        </div>
+        <div class="card case-card" style="grid-column: 1 / -1;">
+          <div class="case-org">Google Platforms &amp; Devices</div>
+          <h3>Accelerating mechanical engineering and rapid prototyping</h3>
+          <p>Anupam Pathak tested Deep Think mode to accelerate the design and prototyping of complex physical components.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deeper">
+    <div class="container">
+      <div class="section-label">Go deeper</div>
+      <h2>Accelerate discoveries with specialized Gemini tools</h2>
+      <p>
+        Scale your research and sharpen your reasoning with modes built for depth — from long-form literature review
+        to rigorous scientific and engineering problem solving.
+      </p>
+      <div class="deeper-grid">
+        <div class="card">
+          <div class="card-tag">Gemini Deep Research</div>
+          <h3>Your personal research assistant</h3>
+          <p>Save hours of work with Deep Research as your assistant for synthesizing sources, comparing findings, and producing structured reports.</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Gemini Deep Think</div>
+          <h3>From theory to practical applications</h3>
+          <p>By blending deep scientific knowledge with everyday engineering utility, Deep Think mode moves beyond abstract theory to drive practical applications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-label">FAQ</div>
+      <h2>The fastest answers to the questions researchers ask first</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is Gemini for Science?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Gemini for Science is Google's initiative to power scientific discovery with AI. It includes experimental tools on Google Labs — Literature Insights, Hypothesis Generation, and Computational Discovery — plus specialized Gemini modes like Deep Research and Deep Think for researchers.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What are Science experimental tools on Google Labs?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>They are a collection of experiments exploring AI-powered scientific discovery: Literature Insights for synthesizing papers, Hypothesis Generation for testable research plans, and Computational Discovery for scoring code and model variations against your metrics.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            How does Literature Insights help researchers?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Literature Insights synthesizes scholarly literature to identify new research opportunities, creates grounded research artifacts, and extracts paper data into queryable tables mapped directly to source evidence so claims remain auditable.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is Hypothesis Generation?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Hypothesis Generation uses a multi-agent system that simulates the scientific method to identify knowledge gaps and propose testable research plans — helping teams move from open questions to experiment-ready directions.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is Computational Discovery?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Computational Discovery is an agentic research engine that generates and scores code variations based on your optimization metrics, helping you discover models and algorithms that accelerate research.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is Co-Scientist?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Co-Scientist puts advanced AI into the hands of real scientists to help experts develop new hypotheses and tackle some of the hardest problems in fields from biology to materials science and mathematics.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            What is the difference between Deep Research and Deep Think?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Gemini Deep Research acts as a personal research assistant for synthesizing literature and producing structured reports. Gemini Deep Think blends deep scientific knowledge with engineering utility to solve rigorous technical problems and drive practical applications.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            How does Science in Google Antigravity work?
+            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8l4 4 4-4"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Science skills in Google Antigravity turn the platform into a professional scientific workbench by orchestrating frontier models and unified scientific resources, condensing complex multi-step analysis pipelines that normally take hours into minutes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to accelerate your research with <span class="text-gradient">Gemini for Science</span>?</h2>
+      <p>Explore experimental science tools and specialized Gemini capabilities built for discovery.</p>
+      <a href="https://mirofish.my/" class="btn-primary">
+        Explore Science Experimental Tools
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="container">
+      <div class="section-label">Primary sources</div>
+      <h2>Learn more from official Google AI resources</h2>
+      <p>Every major claim on this page reflects publicly described Gemini for Science capabilities from Google AI.</p>
+      <div class="sources-grid">
+        <a class="source-link" href="https://ai.google/gemini-for-science/" target="_blank" rel="noopener noreferrer">
+          <h3>Gemini for Science — Google AI</h3>
+          <p>Official overview of science tools, case studies, and specialized Gemini modes.</p>
+        </a>
+        <a class="source-link" href="https://labs.google/science/" target="_blank" rel="noopener noreferrer">
+          <h3>Science experimental tools on Google Labs</h3>
+          <p>Literature Insights, Hypothesis Generation, and Computational Discovery experiments.</p>
+        </a>
+        <a class="source-link" href="https://antigravity.google/use-cases/science" target="_blank" rel="noopener noreferrer">
+          <h3>Science skills in Google Antigravity</h3>
+          <p>Turn Antigravity into a scientific workbench for multi-step analysis pipelines.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-brand">
+        <canvas id="brand-canvas-footer" width="20" height="20" style="width:20px;height:20px;"></canvas>
+        <span>Gemini for Science</span>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#tools">Tools</a>
+        <a href="#cases">Impact</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 Gemini for Science. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = this.parentElement;
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(el) {
+          el.classList.remove('open');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+        }
+      });
+    });
+  </script>
+  <script src="canvas-design.js"></script>
+</body>
+</html>
